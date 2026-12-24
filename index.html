@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Weather</title>
+  <style>
+    body { font-family: Arial; font-size: 22px; padding: 16px; }
+    .day { border: 2px solid #888; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Milwaukee Weather</h1>
+  <div id="forecast">Loading...</div>
+
+  <script>
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=43.04&longitude=-87.91" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum" +
+      "&timezone=America/Chicago&temperature_unit=fahrenheit&precipitation_unit=inch&forecast_days=5";
+
+    async function showWeather() {
+      const response = await fetch(url);
+      const data = await response.json();
+      const day = data.daily;
+      const box = document.getElementById("forecast");
+      box.innerHTML = "";
+
+      for (let i = 0; i < day.time.length; i++) {
+        const date = new Date(day.time[i] + "T12:00");
+        const name = date.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+
+        box.innerHTML += `<div class="day">
+          <b>${name}</b><br>
+          High ${Math.round(day.temperature_2m_max[i])}°F, Low ${Math.round(day.temperature_2m_min[i])}°F<br>
+          Rain or snow: ${day.precipitation_probability_max[i]}%<br>
+          Snowfall: ${day.snowfall_sum[i]} in
+        </div>`;
+      }
+    }
+
+    showWeather();
+  </script>
+</body>
+</html>
