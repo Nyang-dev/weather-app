@@ -34,6 +34,8 @@
           High ${Math.round(day.temperature_2m_max[i])}°F, Low ${Math.round(day.temperature_2m_min[i])}°F<br>
           Rain or snow: ${day.precipitation_probability_max[i]}%<br>
           Snowfall: ${day.snowfall_sum[i]} in
+          ${day.precipitation_probability_max[i] >= 50 ? "<br><b>Bring an umbrella!</b>" : ""}
+          ${day.temperature_2m_max[i] < 32 ? "<br><b>Bundle up!</b>" : ""}
         </div>`;
       }
     }
